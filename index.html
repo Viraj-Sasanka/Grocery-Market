@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rootwell — Organic & Health Foods</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo" onclick="showPage('home')">Rootwell</div>
+  <ul class="nav-links">
+    <li><a onclick="showPage('home')" class="active" id="nav-home">Home</a></li>
+    <li><a onclick="showPage('shop')" id="nav-shop">Shop</a></li>
+    <li><a onclick="showPage('about')" id="nav-about">About</a></li>
+    <li><a onclick="showPage('contact')" id="nav-contact">Contact</a></li>
+  </ul>
+  <button class="nav-cart" onclick="showPage('cart')">Cart <span class="cart-count" id="cart-count">(0)</span></button>
+</nav>
+
+<!-- ══════════════ HOME PAGE ══════════════ -->
+<div class="page active" id="page-home">
+  <section class="hero">
+    <div class="hero-left">
+      <p class="hero-eyebrow">Est. 2019 · Certified Organic</p>
+      <h1 class="hero-title">Food that<br><em>actually</em><br>nourishes you.</h1>
+      <p class="hero-desc">We source directly from certified organic farms and deliver to your door — no compromise, no confusion, just clean food.</p>
+      <div class="hero-actions">
+        <button class="btn-primary" onclick="showPage('shop')">Shop Now</button>
+        <button class="btn-outline" onclick="showPage('about')">Our Story</button>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-visual">🌿</div>
+      <div class="hero-badges">
+        <span class="badge">100% Organic</span>
+        <span class="badge">No Pesticides</span>
+        <span class="badge">Farm to Door</span>
+        <span class="badge">Carbon Neutral</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="home-categories">
+    <div class="section-header">
+      <h2 class="section-title">Browse Categories</h2>
+      <a class="section-link" onclick="showPage('shop')">All Products →</a>
+    </div>
+    <div class="categories-grid">
+      <div class="category-card" onclick="filterShop('Vegetables')">
+        <span class="category-icon">🥦</span>
+        <span class="category-name">Vegetables</span>
+        <span class="category-count">24 items</span>
+      </div>
+      <div class="category-card" onclick="filterShop('Fruits')">
+        <span class="category-icon">🍎</span>
+        <span class="category-name">Fruits</span>
+        <span class="category-count">18 items</span>
+      </div>
+      <div class="category-card" onclick="filterShop('Dairy')">
+        <span class="category-icon">🥛</span>
+        <span class="category-name">Dairy & Eggs</span>
+        <span class="category-count">12 items</span>
+      </div>
+      <div class="category-card" onclick="filterShop('Grains')">
+        <span class="category-icon">🌾</span>
+        <span class="category-name">Grains & Seeds</span>
+        <span class="category-count">20 items</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="home-features">
+    <div class="feature-block">
+      <p class="feature-num">01</p>
+      <h3 class="feature-title">Certified Organic</h3>
+      <p class="feature-desc">Every product on Rootwell carries a valid organic certification. We verify credentials annually — no greenwashing, no exceptions.</p>
+    </div>
+    <div class="feature-block">
+      <p class="feature-num">02</p>
+      <h3 class="feature-title">Direct Farm Sourcing</h3>
+      <p class="feature-desc">We work with over 60 small farms across the country. Fewer middlemen means fresher produce and fairer pay for the farmers who grow it.</p>
+    </div>
+    <div class="feature-block">
+      <p class="feature-num">03</p>
+      <h3 class="feature-title">Next-Day Delivery</h3>
+      <p class="feature-desc">Orders placed before 2pm ship same day in compostable packaging, arriving fresh — not frozen, not pre-wilted.</p>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-brand">
+      <span class="nav-logo">Rootwell</span>
+      <p>Clean, certified organic food delivered directly from farm to your table. No compromise.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Shop</h4>
+      <ul>
+        <li><a onclick="filterShop('Vegetables')">Vegetables</a></li>
+        <li><a onclick="filterShop('Fruits')">Fruits</a></li>
+        <li><a onclick="filterShop('Dairy')">Dairy & Eggs</a></li>
+        <li><a onclick="filterShop('Grains')">Grains & Seeds</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a onclick="showPage('about')">About Us</a></li>
+        <li><a onclick="showPage('contact')">Contact</a></li>
+        <li><a>Blog</a></li>
+        <li><a>Careers</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Help</h4>
+      <ul>
+        <li><a>Shipping Info</a></li>
+        <li><a>Returns</a></li>
+        <li><a>FAQ</a></li>
+        <li><a>Privacy Policy</a></li>
+      </ul>
+    </div>
+  </footer>
+  <div class="footer-bottom">
+    <p>© 2026 Rootwell Foods. All rights reserved.</p>
+    <p>Made with care for people & planet.</p>
+  </div>
+</div>
+
+<!-- ══════════════ SHOP PAGE ══════════════ -->
+<div class="page" id="page-shop">
+  <div class="shop-header">
+    <h1 class="shop-title">The Shop</h1>
+    <p class="shop-subtitle">All products · Certified organic</p>
+    <div class="shop-filters">
+      <button class="filter-btn active" onclick="setFilter(this,'All')">All</button>
+      <button class="filter-btn" onclick="setFilter(this,'Vegetables')">Vegetables</button>
+      <button class="filter-btn" onclick="setFilter(this,'Fruits')">Fruits</button>
+      <button class="filter-btn" onclick="setFilter(this,'Dairy')">Dairy & Eggs</button>
+      <button class="filter-btn" onclick="setFilter(this,'Grains')">Grains & Seeds</button>
+    </div>
+  </div>
+  <div class="shop-body">
+    <div class="shop-sidebar">
+      <div class="sidebar-section">
+        <p class="sidebar-label">Certifications</p>
+        <label class="sidebar-option"><input type="checkbox" checked> USDA Organic</label>
+        <label class="sidebar-option"><input type="checkbox"> Non-GMO</label>
+        <label class="sidebar-option"><input type="checkbox"> Vegan</label>
+        <label class="sidebar-option"><input type="checkbox"> Gluten-Free</label>
+      </div>
+      <div class="sidebar-section">
+        <p class="sidebar-label">Price Range</p>
+        <div class="price-range">
+          <input type="number" value="0" min="0" placeholder="Min">
+          <span>–</span>
+          <input type="number" value="50" max="200" placeholder="Max">
+        </div>
+      </div>
+      <div class="sidebar-section">
+        <p class="sidebar-label">Farm</p>
+        <label class="sidebar-option"><input type="checkbox"> Green Valley Farm</label>
+        <label class="sidebar-option"><input type="checkbox"> Sunridge Organics</label>
+        <label class="sidebar-option"><input type="checkbox"> Maple Creek</label>
+        <label class="sidebar-option"><input type="checkbox"> Blue Hen Farm</label>
+      </div>
+    </div>
+    <div class="shop-products">
+      <div class="products-meta">
+        <p class="products-count" id="products-count">12 products</p>
+        <select class="sort-select">
+          <option>Sort: Featured</option>
+          <option>Price: Low to High</option>
+          <option>Price: High to Low</option>
+          <option>Newest</option>
+        </select>
+      </div>
+      <div class="products-grid" id="products-grid"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ CART PAGE ══════════════ -->
+<div class="page" id="page-cart">
+  <div class="cart-page">
+    <h1>Your Cart</h1>
+    <p class="subtitle">Review your items before checking out.</p>
+    <div class="cart-layout">
+      <div>
+        <div id="cart-items-container"></div>
+        <div class="checkout-form" id="checkout-form" style="display:none">
+          <h2>Delivery Details</h2>
+          <div class="form-grid">
+            <div class="form-group"><label>First Name</label><input type="text" placeholder="Jane"></div>
+            <div class="form-group"><label>Last Name</label><input type="text" placeholder="Smith"></div>
+            <div class="form-group full"><label>Email Address</label><input type="email" placeholder="jane@example.com"></div>
+            <div class="form-group full"><label>Street Address</label><input type="text" placeholder="123 Orchard Lane"></div>
+            <div class="form-group"><label>City</label><input type="text" placeholder="Portland"></div>
+            <div class="form-group"><label>Zip Code</label><input type="text" placeholder="97201"></div>
+          </div>
+          <div style="height:24px"></div>
+          <h2>Payment</h2>
+          <div class="form-grid">
+            <div class="form-group full"><label>Card Number</label><input type="text" placeholder="•••• •••• •••• ••••"></div>
+            <div class="form-group"><label>Expiry</label><input type="text" placeholder="MM / YY"></div>
+            <div class="form-group"><label>CVV</label><input type="text" placeholder="•••"></div>
+          </div>
+          <div style="height:28px"></div>
+          <button class="btn-primary" onclick="placeOrder()" style="width:100%; padding:16px">Place Order</button>
+        </div>
+      </div>
+      <div class="order-summary" id="order-summary">
+        <h3 class="summary-title">Order Summary</h3>
+        <div class="summary-row"><span>Subtotal</span><span id="summary-subtotal">$0.00</span></div>
+        <div class="summary-row"><span>Delivery</span><span>$4.99</span></div>
+        <div class="summary-row"><span>Discount</span><span id="summary-discount">—</span></div>
+        <hr class="summary-divider">
+        <div class="summary-total"><span>Total</span><span id="summary-total">$0.00</span></div>
+        <div class="promo-row">
+          <input class="promo-input" placeholder="Promo code" id="promo-input">
+          <button class="promo-btn" onclick="applyPromo()">Apply</button>
+        </div>
+        <button class="btn-primary" style="width:100%;padding:14px" id="checkout-btn" onclick="showCheckout()">Proceed to Checkout</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ ABOUT PAGE ══════════════ -->
+<div class="page" id="page-about">
+  <div class="about-hero">
+    <div class="about-hero-left">
+      <p class="hero-eyebrow">Our Story</p>
+      <h1 class="hero-title" style="font-size:clamp(2rem,4vw,3.5rem)">Grown with<br><em>intention,</em><br>sold with honesty.</h1>
+      <p class="hero-desc" style="margin-bottom:0">Rootwell began as a farmers' market stall in 2019. Today we work with 60+ farms, but we haven't forgotten why we started: to make genuinely clean food easy to find.</p>
+    </div>
+    <div class="about-hero-right">
+      <div class="about-hero-right-inner">
+        <div class="about-big-num">60+</div>
+        <p>"We don't just source organic — we source from people we know by name."</p>
+      </div>
+    </div>
+  </div>
+  <div class="about-stats">
+    <div class="stat-block">
+      <div class="stat-num">60+</div>
+      <div class="stat-label">Partner Farms</div>
+    </div>
+    <div class="stat-block">
+      <div class="stat-num">12k</div>
+      <div class="stat-label">Weekly Orders</div>
+    </div>
+    <div class="stat-block">
+      <div class="stat-num">100%</div>
+      <div class="stat-label">Certified Organic</div>
+    </div>
+  </div>
+  <div class="about-story">
+    <h2>How It Started</h2>
+    <p>In 2019, our founder Maya left a career in food logistics to sell vegetables at a Portland farmers' market. She wanted to offer what she couldn't find in supermarkets: produce she could trace back to a specific field on a specific farm.</p>
+    <p>Word spread. Within a year, Rootwell moved online — and within three, it became the go-to organic delivery service across the Pacific Northwest. Today we deliver nationwide, but the principle hasn't changed: know your farmer, trust your food.</p>
+  </div>
+  <div class="about-values">
+    <div class="value-block">
+      <div class="value-icon">🌱</div>
+      <h3 class="value-title">Radical Transparency</h3>
+      <p class="value-desc">Every product page shows the farm it came from, its certification date, and how far it traveled. We don't hide anything.</p>
+    </div>
+    <div class="value-block">
+      <div class="value-icon">♻️</div>
+      <h3 class="value-title">Zero-Waste Packaging</h3>
+      <p class="value-desc">All packaging is either compostable or returnable. We hit zero single-use plastic across our entire supply chain in 2023.</p>
+    </div>
+    <div class="value-block">
+      <div class="value-icon">🤝</div>
+      <h3 class="value-title">Fair Farm Pricing</h3>
+      <p class="value-desc">We pay above market rate by default. Farmers shouldn't have to choose between sustainability and viability.</p>
+    </div>
+    <div class="value-block">
+      <div class="value-icon">🌍</div>
+      <h3 class="value-title">Carbon Neutral</h3>
+      <p class="value-desc">Deliveries are offset 110% through verified reforestation and soil carbon projects. We're actively net-positive.</p>
+    </div>
+  </div>
+  <footer>
+    <div class="footer-brand">
+      <span class="nav-logo">Rootwell</span>
+      <p>Clean, certified organic food delivered directly from farm to your table. No compromise.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Shop</h4>
+      <ul><li><a onclick="showPage('shop')">All Products</a></li></ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a onclick="showPage('about')">About Us</a></li>
+        <li><a onclick="showPage('contact')">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Help</h4>
+      <ul><li><a>FAQ</a></li><li><a>Privacy Policy</a></li></ul>
+    </div>
+  </footer>
+  <div class="footer-bottom">
+    <p>© 2026 Rootwell Foods. All rights reserved.</p>
+    <p>Made with care for people & planet.</p>
+  </div>
+</div>
+
+<!-- ══════════════ CONTACT PAGE ══════════════ -->
+<div class="page" id="page-contact">
+  <div class="contact-page">
+    <div class="contact-left">
+      <p class="hero-eyebrow">Get in Touch</p>
+      <h1>We'd love<br>to hear<br>from you.</h1>
+      <p>Questions about sourcing, delivery, a specific product, or just want to say hello — reach out any time.</p>
+      <div class="contact-info-block">
+        <p class="contact-info-label">Email</p>
+        <p class="contact-info-value">virajsasanla@gmail.com</p>
+      </div>
+      <div class="contact-info-block">
+        <p class="contact-info-label">Phone</p>
+        <p class="contact-info-value">+94 70 140 7253</p>
+      </div>
+      <div class="contact-info-block">
+        <p class="contact-info-label">Hours</p>
+        <p class="contact-info-value">Mon–Fri, 8am – 6pm PST</p>
+      </div>
+      <div class="contact-info-block">
+        <p class="contact-info-label">Address</p>
+        <p class="contact-info-value">Godakawela,<br>Ratnapura, Sri Lanka</p>
+      </div>
+    </div>
+    <div class="contact-right">
+      <h2>Send a Message</h2>
+      <div class="contact-form-group">
+        <label>Your Name</label>
+        <input type="text" placeholder="Jane Smith">
+      </div>
+      <div class="contact-form-group">
+        <label>Email</label>
+        <input type="email" placeholder="jane@example.com">
+      </div>
+      <div class="contact-form-group">
+        <label>Topic</label>
+        <select>
+          <option>Order & Delivery</option>
+          <option>Product Question</option>
+          <option>Farm Partnership</option>
+          <option>Press & Media</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="contact-form-group">
+        <label>Message</label>
+        <textarea placeholder="Tell us what's on your mind…"></textarea>
+      </div>
+      <button class="btn-primary" style="width:100%;padding:14px;margin-top:8px" onclick="sendMessage()">Send Message</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
